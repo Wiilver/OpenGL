@@ -3,3 +3,5 @@ GLAD/
 build/
 STB/
 *.jpg
+prueba.c
+*.exe
