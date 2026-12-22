@@ -71,6 +71,8 @@ int creVen(GLFWwindow ** ventana){
     }
     glViewport(0, 0, 600, 600);
     glEnable(GL_DEPTH_TEST);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     return 0;
 }
 
@@ -148,19 +150,18 @@ int creTex(unsigned int * tex, const char * nombre){
 
     int ancho, alto, colores;
     stbi_set_flip_vertically_on_load(1);
-    unsigned char * texturaBruta = stbi_load(nombre, &ancho, &alto, &colores, 0);
+    unsigned char * texturaBruta = stbi_load(nombre, &ancho, &alto, &colores, 4);
     if(!texturaBruta){
         printf("No se pudo generar la textura con la ruta: %s", nombre);
-        stbi_image_free(texturaBruta);
+        glDeleteTextures(1, tex);
         return 1;
     }
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, ancho, alto, 0, GL_RGB, GL_UNSIGNED_BYTE, texturaBruta);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, ancho, alto, 0, GL_RGBA, GL_UNSIGNED_BYTE, texturaBruta);
     glGenerateMipmap(GL_TEXTURE_2D);
     stbi_image_free(texturaBruta);
     return 0;
 }
 
-//Algo aca esta mal ejeje
 void auxCua(Punto pun[], int n, Vec3 p1, Vec3 p2, Vec3 p3, Vec3 p4, Vec2 tex[]){
     iguVe3(&pun[(n*6)+0].cor, &p1);
     iguVe2(&pun[(n*6)+0].tex, &tex[0]);
@@ -179,6 +180,7 @@ void auxCua(Punto pun[], int n, Vec3 p1, Vec3 p2, Vec3 p3, Vec3 p4, Vec2 tex[]){
 
     iguVe3(&pun[(n*6)+5].cor, &p3);
     iguVe2(&pun[(n*6)+5].tex, &tex[2]);
+
 }
 
 void iniCua(Punto pun[], Vec3 centro, float ancho, float alto, float profundo){
@@ -229,9 +231,9 @@ void iniCua(Punto pun[], Vec3 centro, float ancho, float alto, float profundo){
     
     auxCua(pun, 0, v[0], v[1], v[2], v[3], puntos);
     auxCua(pun, 1, v[5], v[4], v[7], v[6], puntos);
-    auxCua(pun, 2, v[4], v[0], v[7], v[3], puntos);
+    auxCua(pun, 2, v[4], v[0], v[3], v[7], puntos);
     auxCua(pun, 3, v[1], v[5], v[6], v[2], puntos);
-    auxCua(pun, 4, v[4], v[5], v[0], v[1], puntos);
+    auxCua(pun, 4, v[4], v[5], v[1], v[0], puntos);
     auxCua(pun, 5, v[3], v[2], v[6], v[7], puntos);
 }
 
